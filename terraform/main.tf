@@ -194,7 +194,7 @@ resource "aws_security_group" "eks_cluster" {
 
 resource "aws_security_group" "eks_nodes" {
   name        = "${var.project_name}-nodes-sg"
-  description = "Security group for EKS worker nodes — node-to-node traffic"
+  description = "EKS worker nodes security group"
   vpc_id      = aws_vpc.main.id
 
   ingress {
