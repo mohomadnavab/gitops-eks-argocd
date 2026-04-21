@@ -1,0 +1,30 @@
+# Copy this to terraform.tfvars (never commit terraform.tfvars — it's gitignored)
+# All values are filled automatically by deploy.sh from config.env
+
+aws_region   = "us-east-1"
+aws_profile  = "default"
+project_name = "gitops-eks"
+environment  = "dev"
+
+# GitHub
+github_org      = "your-github-org"   # REQUIRED — no default
+github_app_repo = "app-repo"
+
+# EKS
+eks_cluster_version     = "1.31"
+eks_public_access_cidrs = ["0.0.0.0/0"]   # Tighten to your CIDR in prod
+
+# Networking
+vpc_cidr             = "10.0.0.0/16"
+private_subnet_cidrs = ["10.0.1.0/24", "10.0.2.0/24"]
+public_subnet_cidrs  = ["10.0.101.0/24", "10.0.102.0/24"]
+availability_zones   = ["us-east-1a", "us-east-1b"]
+
+# Node group
+node_group_instance_types = ["t3.medium"]
+node_group_desired_size   = 2
+node_group_min_size       = 1
+node_group_max_size       = 4
+
+# ECR
+ecr_repo_name = "myapp"
